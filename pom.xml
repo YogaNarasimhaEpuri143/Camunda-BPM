@@ -1,0 +1,125 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.yoga</groupId>
+    <artifactId>camunda-app</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <!-- Expose REST APIs, use an H2 database, and support scripting and JSON processing. -->
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>3.2.2</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.camunda.bpm</groupId>
+                <artifactId>camunda-bom</artifactId>
+                <version>7.21.0</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+
+        <!--
+            Integrates Camunda BPM with Spring Boot and exposes Camunda REST APIs.
+            1. Camunda process engine integration with Spring Boot.
+            2. Automatic process engine configuration.
+            3. REST API support for interacting with Camunda.
+            4. Automatic deployment of BPMN process definitions.
+            5. Integration with Spring's application lifecycle.
+
+            /engine-rest/engine                             :- Get available process engines
+            /engine-rest/process-definition                 :- Get deployed process definitions
+            /engine-rest/process-definition/key/{key}/start :- Start a process instance by key
+            /engine-rest/process-instance                   :- Get running process instances
+            /engine-rest/process-instance/{id}              :- Get a specific process instance
+            /engine-rest/process-instance/{id}/variables    :- Get process instance variables
+            /engine-rest/task                               :- Get user tasks
+            /engine-rest/task/{id}/complete                 :- Complete a user task
+        -->
+        <dependency>
+            <groupId>org.camunda.bpm.springboot</groupId>
+            <artifactId>camunda-bpm-spring-boot-starter-rest</artifactId>
+        </dependency>
+
+        <!-- Integrates Spin with the Camunda engine, used to work with structured data such as: JSON, XML -->
+        <dependency>
+            <groupId>org.camunda.bpm</groupId>
+            <artifactId>camunda-engine-plugin-spin</artifactId>
+        </dependency>
+
+        <!-- Provides Camunda Spin's supported data formats and their implementations.
+            JSON data.
+            XML data.
+            JSON parsing and manipulation.
+            XML parsing and manipulation.
+        -->
+        <dependency>
+            <groupId>org.camunda.spin</groupId>
+            <artifactId>camunda-spin-dataformat-all</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+
+        <!-- Provides a JavaScript engine that allows Java applications to execute JavaScript code. -->
+        <dependency>
+            <groupId>org.openjdk.nashorn</groupId>
+            <artifactId>nashorn-core</artifactId>
+            <version>15.4</version>
+        </dependency>
+
+        <!-- Camunda Connect is a library that provides connectors for communicating with external systems.
+            It supports:
+                HTTP communication.
+                REST API integration.
+                External service invocation.
+        -->
+        <dependency>
+            <groupId>org.camunda.bpm</groupId>
+            <artifactId>camunda-engine-plugin-connect</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>3.2.2</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

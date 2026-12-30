@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0ctkf7r" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.12.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:process id="subprocess_name_email_execute" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0f4gbkr</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="Activity_1trx24l" name="User List" scriptFormat="javascript" camunda:resultVariable="userList">
+      <bpmn:incoming>Flow_0f4gbkr</bpmn:incoming>
+      <bpmn:outgoing>Flow_0in687g</bpmn:outgoing>
+      <bpmn:script>var userList = [
+    {
+        id: 1,
+        name: "Yoga",
+        email: "Yoga@gmail.com",
+    },
+    {
+        id: 2,
+        name: "John",
+        email: "john@gmail.com",
+    },
+    {
+        id: 3,
+        name: "Smith",
+        email: "smith@gmail.com",
+    },
+];
+
+userList;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="Activity_0o14l0a" name="Assign name and email" scriptFormat="javascript" camunda:resultVariable="outputObj">
+      <bpmn:incoming>Flow_0in687g</bpmn:incoming>
+      <bpmn:outgoing>Flow_19kmjhb</bpmn:outgoing>
+      <bpmn:script>var userObj = execution.getVariable("inputObj");
+var userList = execution.getVariable("userList");
+
+var filterdUser = userList.filter(function(user) {
+    return user.id === userObj.id;
+});
+
+if (filterdUser.length &gt; 0) {
+    userObj.name = filterdUser[0].name;
+    userObj.email = filterdUser[0].email;
+
+    execution.setVariable("userObj1", userObj);
+}
+
+print(JSON.stringify(userObj));
+
+userObj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="Event_1jxkhh4">
+      <bpmn:incoming>Flow_19kmjhb</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_19kmjhb" sourceRef="Activity_0o14l0a" targetRef="Event_1jxkhh4" />
+    <bpmn:sequenceFlow id="Flow_0in687g" sourceRef="Activity_1trx24l" targetRef="Activity_0o14l0a" />
+    <bpmn:sequenceFlow id="Flow_0f4gbkr" sourceRef="StartEvent_1" targetRef="Activity_1trx24l" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="subprocess_name_email_execute">
+      <bpmndi:BPMNEdge id="Flow_19kmjhb_di" bpmnElement="Flow_19kmjhb">
+        <di:waypoint x="540" y="150" />
+        <di:waypoint x="592" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0in687g_di" bpmnElement="Flow_0in687g">
+        <di:waypoint x="360" y="150" />
+        <di:waypoint x="440" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0f4gbkr_di" bpmnElement="Flow_0f4gbkr">
+        <di:waypoint x="188" y="150" />
+        <di:waypoint x="260" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1trx24l_di" bpmnElement="Activity_1trx24l">
+        <dc:Bounds x="260" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0o14l0a_di" bpmnElement="Activity_0o14l0a">
+        <dc:Bounds x="440" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1jxkhh4_di" bpmnElement="Event_1jxkhh4">
+        <dc:Bounds x="592" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="loan_eligibility_with_discount" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="4.12.0">
+  <decision id="loan_eligibility_with_discount_dmn" name="Loan Eligibility">
+    <decisionTable id="DecisionTable_0x9jlme">
+      <input id="Input_1" label="Age below 20" camunda:inputVariable="isKid">
+        <inputExpression id="InputExpression_1" typeRef="boolean" expressionLanguage="javascript">
+          <text>var result = userObj.age &lt; 20 ? true : false;
+result;</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_1lukv0b" label="Age between 20 and 60" camunda:inputVariable="isAdult">
+        <inputExpression id="LiteralExpression_04vxkwy" typeRef="boolean" expressionLanguage="javascript">
+          <text>var result = userObj.age &gt; 20 &amp;&amp; userObj.age &lt; 60 ? true : false;
+result;</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_1kohdod" label="Age above 60" camunda:inputVariable="isSeniorCitizen">
+        <inputExpression id="LiteralExpression_0bjyn29" typeRef="boolean" expressionLanguage="javascript">
+          <text>var result = userObj.age &gt; 60 ? true : false;
+result;</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0gs49p1" label="Credit Score Above 750" camunda:inputVariable="isCreditScoreGood">
+        <inputExpression id="LiteralExpression_18gzscz" typeRef="boolean" expressionLanguage="javascript">
+          <text>var result = userObj.creditScore &gt; 750 ? true : false;
+result;</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Is Eligible for Loan ?" name="isEligibleForLoan" typeRef="boolean" />
+      <output id="OutputClause_14wmqw3" label="Discount" name="discount" typeRef="double" />
+      <rule id="DecisionRule_03n53i6">
+        <inputEntry id="UnaryTests_0k35tcu">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0znbe88">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_062cfn1">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ncv1uj">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1s1yz47">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ixtclf">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0wke5md">
+        <inputEntry id="UnaryTests_0e1ktcv">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cy1dud">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0h333k7">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p1s2oa">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_14ni9yv">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04mahkc">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0rm53zj">
+        <inputEntry id="UnaryTests_19yxoxs">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08goxlx">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0o1oc3d">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0f0suqo">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0x8q70u">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1f735kc">
+          <text>1</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0g1ra3h">
+        <inputEntry id="UnaryTests_10asgkl">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0e3y44m">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gsgpz7">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19hof18">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1lt1cyn">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0iko1am">
+          <text>3</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1hjjvql">
+        <inputEntry id="UnaryTests_0w1l7n8">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0lw69a8">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1b63n32">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19i6zpn">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1xuj4x6">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qqovpe">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="loan_eligibility_with_discount_dmn">
+        <dc:Bounds height="80" width="180" x="160" y="80" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

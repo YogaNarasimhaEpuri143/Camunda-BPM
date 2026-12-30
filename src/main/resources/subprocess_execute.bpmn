@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_18visd2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.12.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:process id="subprocess_execute" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_17wqp4f</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_17wqp4f" sourceRef="StartEvent_1" targetRef="Activity_1nrd8nl" />
+    <bpmn:scriptTask id="Activity_1nrd8nl" name="Initialize User&#10;Object" scriptFormat="javascript" camunda:resultVariable="userObj1">
+      <bpmn:incoming>Flow_17wqp4f</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l4r54z</bpmn:outgoing>
+      <bpmn:script>var obj = { id: 2 };
+obj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_0l4r54z" sourceRef="Activity_1nrd8nl" targetRef="Activity_0fao53h" />
+    <bpmn:endEvent id="Event_1m1ucai">
+      <bpmn:incoming>Flow_0ob4807</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_14qmogk" sourceRef="Activity_0fao53h" targetRef="Activity_0uv268u" />
+    <bpmn:callActivity id="Activity_0fao53h" name="Assign name and email" calledElement="subprocess_name_email_execute">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inputObj">${userObj1}</camunda:inputParameter>
+          <camunda:outputParameter name="tempObj">
+            <camunda:script scriptFormat="javascript">var output = execution.getVariable("outputObj");
+print("Output from call 1 :: " + JSON.stringify(output));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0l4r54z</bpmn:incoming>
+      <bpmn:outgoing>Flow_14qmogk</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:scriptTask id="Activity_0uv268u" name="Initialize User&#10;Object" scriptFormat="javascript" camunda:resultVariable="userObj2">
+      <bpmn:incoming>Flow_14qmogk</bpmn:incoming>
+      <bpmn:outgoing>Flow_0irg1f1</bpmn:outgoing>
+      <bpmn:script>var obj = { id: 1 };
+obj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_0irg1f1" sourceRef="Activity_0uv268u" targetRef="Activity_1ymwzhx" />
+    <bpmn:callActivity id="Activity_1ymwzhx" name="Assign name and email" calledElement="subprocess_name_email_execute">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inputObj">${userObj2}</camunda:inputParameter>
+          <camunda:outputParameter name="temp">
+            <camunda:script scriptFormat="javascript">var output = execution.getVariable("outputObj");
+print("Output from call 1 :: " + JSON.stringify(output));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0irg1f1</bpmn:incoming>
+      <bpmn:outgoing>Flow_06aqgol</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_06aqgol" sourceRef="Activity_1ymwzhx" targetRef="Activity_0gmg7vr" />
+    <bpmn:subProcess id="Activity_0gmg7vr" name="Assign Department Info">
+      <bpmn:incoming>Flow_06aqgol</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ajucwo</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1g909lc">
+        <bpmn:outgoing>Flow_0dq7s0y</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_0m2uacu">
+        <bpmn:incoming>Flow_0lfqb2d</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0lfqb2d" sourceRef="Activity_1pnjxoo" targetRef="Event_0m2uacu" />
+      <bpmn:sequenceFlow id="Flow_0gq2oku" sourceRef="Activity_18jpbkt" targetRef="Activity_1pnjxoo" />
+      <bpmn:sequenceFlow id="Flow_0dq7s0y" sourceRef="Event_1g909lc" targetRef="Activity_18jpbkt" />
+      <bpmn:scriptTask id="Activity_18jpbkt" name="Assign department id and name" scriptFormat="javascript">
+        <bpmn:incoming>Flow_0dq7s0y</bpmn:incoming>
+        <bpmn:outgoing>Flow_0gq2oku</bpmn:outgoing>
+        <bpmn:script>var obj = userObj1;
+obj.departmentId = 22;
+obj.departmentName = 'IT';</bpmn:script>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_1pnjxoo" name="Assign department director" scriptFormat="javascript">
+        <bpmn:incoming>Flow_0gq2oku</bpmn:incoming>
+        <bpmn:outgoing>Flow_0lfqb2d</bpmn:outgoing>
+        <bpmn:script>var obj = userObj1;
+obj.director = 'director';</bpmn:script>
+      </bpmn:scriptTask>
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="Flow_0ajucwo" sourceRef="Activity_0gmg7vr" targetRef="Activity_1bdhpvd" />
+    <bpmn:sequenceFlow id="Flow_0ob4807" sourceRef="Activity_1bdhpvd" targetRef="Event_1m1ucai" />
+    <bpmn:scriptTask id="Activity_1bdhpvd" name="Print user object" scriptFormat="javascript">
+      <bpmn:incoming>Flow_0ajucwo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ob4807</bpmn:outgoing>
+      <bpmn:script>print("User :: " + JSON.stringify(userObj1));</bpmn:script>
+    </bpmn:scriptTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="subprocess_execute">
+      <bpmndi:BPMNEdge id="Flow_17wqp4f_di" bpmnElement="Flow_17wqp4f">
+        <di:waypoint x="188" y="190" />
+        <di:waypoint x="270" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0l4r54z_di" bpmnElement="Flow_0l4r54z">
+        <di:waypoint x="370" y="190" />
+        <di:waypoint x="440" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14qmogk_di" bpmnElement="Flow_14qmogk">
+        <di:waypoint x="540" y="190" />
+        <di:waypoint x="630" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0irg1f1_di" bpmnElement="Flow_0irg1f1">
+        <di:waypoint x="730" y="190" />
+        <di:waypoint x="800" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06aqgol_di" bpmnElement="Flow_06aqgol">
+        <di:waypoint x="900" y="190" />
+        <di:waypoint x="980" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ajucwo_di" bpmnElement="Flow_0ajucwo">
+        <di:waypoint x="1430" y="170" />
+        <di:waypoint x="1570" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ob4807_di" bpmnElement="Flow_0ob4807">
+        <di:waypoint x="1670" y="170" />
+        <di:waypoint x="1752" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1tj6zrg_di" bpmnElement="Activity_1nrd8nl">
+        <dc:Bounds x="270" y="150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0uv268u_di" bpmnElement="Activity_0uv268u">
+        <dc:Bounds x="630" y="150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1wxfuf4_di" bpmnElement="Activity_0fao53h">
+        <dc:Bounds x="440" y="150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ymwzhx_di" bpmnElement="Activity_1ymwzhx">
+        <dc:Bounds x="800" y="150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1rgv5da_di" bpmnElement="Activity_1bdhpvd">
+        <dc:Bounds x="1570" y="130" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1m1ucai_di" bpmnElement="Event_1m1ucai">
+        <dc:Bounds x="1752" y="152" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11lzc9a_di" bpmnElement="Activity_0gmg7vr" isExpanded="true">
+        <dc:Bounds x="980" y="80" width="450" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0lfqb2d_di" bpmnElement="Flow_0lfqb2d">
+        <di:waypoint x="1330" y="170" />
+        <di:waypoint x="1372" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gq2oku_di" bpmnElement="Flow_0gq2oku">
+        <di:waypoint x="1170" y="170" />
+        <di:waypoint x="1230" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dq7s0y_di" bpmnElement="Flow_0dq7s0y">
+        <di:waypoint x="1038" y="170" />
+        <di:waypoint x="1070" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1g909lc_di" bpmnElement="Event_1g909lc">
+        <dc:Bounds x="1002" y="152" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0m2uacu_di" bpmnElement="Event_0m2uacu">
+        <dc:Bounds x="1372" y="152" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0wj761m_di" bpmnElement="Activity_18jpbkt">
+        <dc:Bounds x="1070" y="130" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_08km8z9_di" bpmnElement="Activity_1pnjxoo">
+        <dc:Bounds x="1230" y="130" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

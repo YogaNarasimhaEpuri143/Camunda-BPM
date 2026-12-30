@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="subject_id_name" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="4.12.0">
+  <decision id="subject_id_name_dmn" name="Get Subject Name">
+    <decisionTable id="DecisionTable_0klex1v">
+      <input id="Input_1" label="Subject id" camunda:inputVariable="subjectId">
+        <inputExpression id="InputExpression_1" typeRef="integer">
+          <text>subjectObj.id</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="SubjectName" name="subjectName" typeRef="string" />
+      <rule id="DecisionRule_09r20dt">
+        <inputEntry id="UnaryTests_1o14skj">
+          <text>1</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0t8w26i">
+          <text>"IT"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0bydye9">
+        <inputEntry id="UnaryTests_1oo8bwv">
+          <text>2</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_16thoep">
+          <text>"Science"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0je3ehu">
+        <inputEntry id="UnaryTests_1o7vkmf">
+          <text>3</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1ldne93">
+          <text>"Mathematics"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0uxwts9">
+        <inputEntry id="UnaryTests_00k9atb">
+          <text>4</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1wyyayj">
+          <text>"Medicine"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="subject_id_name_dmn">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

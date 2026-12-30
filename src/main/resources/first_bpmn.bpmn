@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0x1pr74" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.12.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:process id="first_bpmn_executed" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_15j8m0o</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_0v8om8q">
+      <bpmn:incoming>Flow_0j9iro7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_15j8m0o" sourceRef="StartEvent_1" targetRef="Activity_1euvfkz" />
+    <bpmn:scriptTask id="Activity_1euvfkz" name="Print a message" scriptFormat="JavaScript" camunda:resultVariable="objUser">
+      <bpmn:incoming>Flow_15j8m0o</bpmn:incoming>
+      <bpmn:outgoing>Flow_14vwxhn</bpmn:outgoing>
+      <bpmn:script>print('Hello, this is coming from bpmn');
+print(item);
+print(execution.getVariable("item"));
+print('Business Key ::' + execution.processBusinessKey);
+
+var userObj={"id": 1, "name":"Yoga"};
+print("User Object :- " + JSON.stringify(userObj));
+
+var output = {"name": "output"};
+execution.setVariable("outputexecution", output);
+
+
+userObj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_14vwxhn" sourceRef="Activity_1euvfkz" targetRef="Activity_0k5n38v" />
+    <bpmn:scriptTask id="Activity_0k5n38v" name="Initialize Department object" scriptFormat="javascript" camunda:resource="initialize_department.js">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inputObj">
+            <camunda:script scriptFormat="javascript">var inputObj={"name": "Input Object"};
+
+inputObj;</camunda:script>
+          </camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_14vwxhn</bpmn:incoming>
+      <bpmn:outgoing>Flow_0f5xhh3</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="Activity_1o5tfvr" name="Fetch Email Id" camunda:class="com.yoga.delegates.FetchEmailDelegate">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="userIdInput">
+            <camunda:script scriptFormat="javascript">var a = 2;
+a;</camunda:script>
+          </camunda:inputParameter>
+          <camunda:outputParameter name="temp">
+            <camunda:script scriptFormat="javascript">var emailId = execution.getVariable("userEmailIdFromDelegate");
+
+print("user Email Id :: " + emailId );
+objUser.email= emailId;
+
+print("User Object :: " + JSON.stringify(objUser));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0f5xhh3</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qih0f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0f5xhh3" sourceRef="Activity_0k5n38v" targetRef="Activity_1o5tfvr" />
+    <bpmn:sequenceFlow id="Flow_0qih0f3" sourceRef="Activity_1o5tfvr" targetRef="Activity_0fmzb0h" />
+    <bpmn:serviceTask id="Activity_0fmzb0h" name="Fetch User Role" camunda:delegateExpression="${fetchRoleDelegate}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="userIdInput">
+            <camunda:script scriptFormat="javascript">var a = 2;
+a;</camunda:script>
+          </camunda:inputParameter>
+          <camunda:outputParameter name="temp">
+            <camunda:script scriptFormat="javascript">var role = execution.getVariable("userRoleFromDelegate");
+
+objUser.role= role;
+
+print("User Object :: " + JSON.stringify(objUser));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0qih0f3</bpmn:incoming>
+      <bpmn:outgoing>Flow_17lfcig</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_17lfcig" sourceRef="Activity_0fmzb0h" targetRef="Activity_12qao12" />
+    <bpmn:sequenceFlow id="Flow_0dflkrq" sourceRef="Activity_12qao12" targetRef="Activity_1f6c6d0" />
+    <bpmn:serviceTask id="Activity_12qao12" name="Fetch User Department" camunda:expression="${userDepartmentService.getDepartmentName()}" camunda:resultVariable="userDepartment">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:outputParameter name="temp">
+            <camunda:script scriptFormat="javascript">objUser.department = userDepartment;
+print("User Object :: " + JSON.stringify(objUser));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_17lfcig</bpmn:incoming>
+      <bpmn:outgoing>Flow_0dflkrq</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_1f6c6d0" name="HTTP Connector GET">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="method">GET</camunda:inputParameter>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">var url = "https://reqres.in/api/users";
+url;</camunda:script>
+            </camunda:inputParameter>
+            <camunda:outputParameter name="responseGet">
+              <camunda:script scriptFormat="javascript">print("responseGet :: " + response);
+response;</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0dflkrq</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ly2frp</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_03bamfg" name="HTTP Connector POST">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="payload">
+              <camunda:script scriptFormat="javascript">var obj = {"first_name": "Yoga", "last_name": "Test"};
+
+JSON.stringify(obj);</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">var url = "https://reqres.in/api/users";
+url;</camunda:script>
+            </camunda:inputParameter>
+            <camunda:outputParameter name="responsePOST">
+              <camunda:script scriptFormat="javascript">print("responsePOST :: " + response);
+response;</camunda:script>
+            </camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ly2frp</bpmn:incoming>
+      <bpmn:outgoing>Flow_0j9iro7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1ly2frp" sourceRef="Activity_1f6c6d0" targetRef="Activity_03bamfg" />
+    <bpmn:sequenceFlow id="Flow_0j9iro7" sourceRef="Activity_03bamfg" targetRef="Event_0v8om8q" />
+    <bpmn:textAnnotation id="TextAnnotation_0fvgfdo">
+      <bpmn:text>ScriptTask
+- Inline Script</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0xslt7k" sourceRef="Activity_1euvfkz" targetRef="TextAnnotation_0fvgfdo" />
+    <bpmn:textAnnotation id="TextAnnotation_1ks0hkc">
+      <bpmn:text>Script Task
+- External Script</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_17cudvm" sourceRef="Activity_0k5n38v" targetRef="TextAnnotation_1ks0hkc" />
+    <bpmn:textAnnotation id="TextAnnotation_00ini7i">
+      <bpmn:text>Service Task
+- Java Delegate Class</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_11hf8s0" sourceRef="Activity_1o5tfvr" targetRef="TextAnnotation_00ini7i" />
+    <bpmn:textAnnotation id="TextAnnotation_1d5qypa">
+      <bpmn:text>Service Task
+- Delegate Expression</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0dxoqxd" sourceRef="Activity_0fmzb0h" targetRef="TextAnnotation_1d5qypa" />
+    <bpmn:textAnnotation id="TextAnnotation_0j2zfzx">
+      <bpmn:text>Service Task
+- Expression</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_12x2ehd" sourceRef="Activity_12qao12" targetRef="TextAnnotation_0j2zfzx" />
+    <bpmn:textAnnotation id="TextAnnotation_0hxorlc">
+      <bpmn:text>Service Task
+- Http Connect get</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1rb9zrm" sourceRef="Activity_1f6c6d0" targetRef="TextAnnotation_0hxorlc" />
+    <bpmn:textAnnotation id="TextAnnotation_0we88yt">
+      <bpmn:text>Service Task
+- Http Connector post</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1pl90nx" sourceRef="Activity_03bamfg" targetRef="TextAnnotation_0we88yt" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="first_bpmn_executed">
+      <bpmndi:BPMNShape id="TextAnnotation_0fvgfdo_di" bpmnElement="TextAnnotation_0fvgfdo">
+        <dc:Bounds x="310" y="90" width="99.99999880417013" height="40.75235109717868" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1ks0hkc_di" bpmnElement="TextAnnotation_1ks0hkc">
+        <dc:Bounds x="450" y="90" width="117.24138409366428" height="47.02194357366771" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_00ini7i_di" bpmnElement="TextAnnotation_00ini7i">
+        <dc:Bounds x="590" y="86" width="142.3197539996204" height="47.02194357366771" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1d5qypa_di" bpmnElement="TextAnnotation_1d5qypa">
+        <dc:Bounds x="750" y="87" width="140" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0j2zfzx_di" bpmnElement="TextAnnotation_0j2zfzx">
+        <dc:Bounds x="930" y="90" width="99.99999880417013" height="40.75235109717868" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0hxorlc_di" bpmnElement="TextAnnotation_0hxorlc">
+        <dc:Bounds x="1110" y="160" width="130" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0we88yt_di" bpmnElement="TextAnnotation_0we88yt">
+        <dc:Bounds x="1131" y="540" width="137.6175596422536" height="47.02194357366771" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_15j8m0o_di" bpmnElement="Flow_15j8m0o">
+        <di:waypoint x="188" y="210" />
+        <di:waypoint x="260" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14vwxhn_di" bpmnElement="Flow_14vwxhn">
+        <di:waypoint x="360" y="210" />
+        <di:waypoint x="420" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0f5xhh3_di" bpmnElement="Flow_0f5xhh3">
+        <di:waypoint x="520" y="210" />
+        <di:waypoint x="570" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qih0f3_di" bpmnElement="Flow_0qih0f3">
+        <di:waypoint x="670" y="210" />
+        <di:waypoint x="705" y="210" />
+        <di:waypoint x="705" y="220" />
+        <di:waypoint x="740" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17lfcig_di" bpmnElement="Flow_17lfcig">
+        <di:waypoint x="840" y="210" />
+        <di:waypoint x="890" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dflkrq_di" bpmnElement="Flow_0dflkrq">
+        <di:waypoint x="990" y="210" />
+        <di:waypoint x="1050" y="210" />
+        <di:waypoint x="1050" y="300" />
+        <di:waypoint x="1070" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ly2frp_di" bpmnElement="Flow_1ly2frp">
+        <di:waypoint x="1170" y="300" />
+        <di:waypoint x="1200" y="300" />
+        <di:waypoint x="1200" y="460" />
+        <di:waypoint x="1230" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0j9iro7_di" bpmnElement="Flow_0j9iro7">
+        <di:waypoint x="1330" y="460" />
+        <di:waypoint x="1346" y="460" />
+        <di:waypoint x="1346" y="210" />
+        <di:waypoint x="1362" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0sps36q_di" bpmnElement="Activity_1euvfkz">
+        <dc:Bounds x="260" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_108dqdj_di" bpmnElement="Activity_0k5n38v">
+        <dc:Bounds x="420" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fmzb0h_di" bpmnElement="Activity_0fmzb0h">
+        <dc:Bounds x="740" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1oo7gvf_di" bpmnElement="Activity_1o5tfvr">
+        <dc:Bounds x="570" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0f8j2qi_di" bpmnElement="Activity_12qao12">
+        <dc:Bounds x="890" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0v8om8q_di" bpmnElement="Event_0v8om8q">
+        <dc:Bounds x="1362" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_03bamfg_di" bpmnElement="Activity_03bamfg">
+        <dc:Bounds x="1230" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14w9x64_di" bpmnElement="Activity_1f6c6d0">
+        <dc:Bounds x="1070" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0xslt7k_di" bpmnElement="Association_0xslt7k">
+        <di:waypoint x="329" y="170" />
+        <di:waypoint x="348" y="131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_17cudvm_di" bpmnElement="Association_17cudvm">
+        <di:waypoint x="481" y="170" />
+        <di:waypoint x="491" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_11hf8s0_di" bpmnElement="Association_11hf8s0">
+        <di:waypoint x="627" y="170" />
+        <di:waypoint x="634" y="133" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0dxoqxd_di" bpmnElement="Association_0dxoqxd">
+        <di:waypoint x="794" y="170" />
+        <di:waypoint x="797" y="133" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_12x2ehd_di" bpmnElement="Association_12x2ehd">
+        <di:waypoint x="955" y="170" />
+        <di:waypoint x="970" y="131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1rb9zrm_di" bpmnElement="Association_1rb9zrm">
+        <di:waypoint x="1133" y="260" />
+        <di:waypoint x="1148" y="212" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1pl90nx_di" bpmnElement="Association_1pl90nx">
+        <di:waypoint x="1239" y="500" />
+        <di:waypoint x="1197" y="540" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,34 @@
+#camunda.client.mode=self-managed
+#camunda.client.grpc-address=http://127.0.0.1:26500
+#camunda.client.rest-address=http://127.0.0.1:8080
+#
+#logging.level.io.camunda.client.impl.CamundaCallCredentials=ERROR
+#
+## Camunda 7 Property
+#camunda.bpm.generic-properties.properties.historyTimeToLive=5
+
+# Camunda 8 Retention
+
+spring:
+  application:
+    name: process-order
+  datasource:
+    url: jdbc:h2:file:./camunda-h2-database
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+camunda.bpm.admin-user:
+  id: demo
+  password: demo
+  first-name: Demo
+  last-name: Demo
+
+camunda:
+    bpm:
+      generic-properties:
+        properties:
+          historyTimeToLive: 5

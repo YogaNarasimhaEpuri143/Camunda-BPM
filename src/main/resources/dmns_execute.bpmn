@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0hed9e8" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.12.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:process id="dmns_execute" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0u77qfo</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0u77qfo" sourceRef="StartEvent_1" targetRef="Activity_1937aqc" />
+    <bpmn:scriptTask id="Activity_1937aqc" name="User Object" scriptFormat="javascript" camunda:resultVariable="userObj">
+      <bpmn:incoming>Flow_0u77qfo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ipukrm</bpmn:outgoing>
+      <bpmn:script>var obj = {
+    id: 1,
+    name: "Yoga",
+    age: 23,
+    creditScore: 751
+};
+
+obj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_0ipukrm" sourceRef="Activity_1937aqc" targetRef="Activity_187y3mb" />
+    <bpmn:businessRuleTask id="Activity_187y3mb" name="Loan Eligibility" camunda:resultVariable="isEligibleForLoan" camunda:decisionRef="loan_eligibility_dmn" camunda:mapDecisionResult="singleEntry">
+      <bpmn:incoming>Flow_0ipukrm</bpmn:incoming>
+      <bpmn:outgoing>Flow_156snf4</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_156snf4" sourceRef="Activity_187y3mb" targetRef="dmns_exec" />
+    <bpmn:scriptTask id="dmns_exec" name="Print Output" scriptFormat="javascript">
+      <bpmn:incoming>Flow_156snf4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1j47dwz</bpmn:outgoing>
+      <bpmn:script>print("Eligible For Loan :: " + isEligibleForLoan);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_1j47dwz" sourceRef="dmns_exec" targetRef="Activity_1wr5etb" />
+    <bpmn:businessRuleTask id="Activity_1wr5etb" name="Loan Eligibility" camunda:resultVariable="isEligibleForLoanWithDiscount" camunda:decisionRef="loan_eligibility_with_discount_dmn" camunda:mapDecisionResult="singleResult">
+      <bpmn:incoming>Flow_1j47dwz</bpmn:incoming>
+      <bpmn:outgoing>Flow_1nu3fn0</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_1nu3fn0" sourceRef="Activity_1wr5etb" targetRef="Activity_0ljwnjb" />
+    <bpmn:scriptTask id="Activity_0ljwnjb" name="Print Output" scriptFormat="javascript">
+      <bpmn:incoming>Flow_1nu3fn0</bpmn:incoming>
+      <bpmn:outgoing>Flow_00h8rm1</bpmn:outgoing>
+      <bpmn:script>print("Eligible For Loan :: " + isEligibleForLoanWithDiscount);
+
+print("discount :- " + isEligibleForLoanWithDiscount.get("discount"));
+
+print("is eligible for loan? " + isEligibleForLoanWithDiscount.get("isEligibleForLoan"));</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="Event_09zs3jy">
+      <bpmn:incoming>Flow_1clxs51</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_00h8rm1" sourceRef="Activity_0ljwnjb" targetRef="Activity_1cioprb" />
+    <bpmn:businessRuleTask id="Activity_04t1m0q" name="Get Subject Name" camunda:resultVariable="subjectName" camunda:decisionRef="subject_id_name_dmn" camunda:mapDecisionResult="singleEntry">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:outputParameter name="temp">
+            <camunda:script scriptFormat="javascript">subjectObj.name=subjectName;
+print(subjectName);
+print(JSON.stringify(subjectObj));</camunda:script>
+          </camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1jgib37</bpmn:incoming>
+      <bpmn:outgoing>Flow_1clxs51</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_1clxs51" sourceRef="Activity_04t1m0q" targetRef="Event_09zs3jy" />
+    <bpmn:scriptTask id="Activity_1cioprb" name="Initialize Subject" scriptFormat="javascript" camunda:resultVariable="subjectObj">
+      <bpmn:incoming>Flow_00h8rm1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1jgib37</bpmn:outgoing>
+      <bpmn:script>
+var obj = {
+    id: 2,
+    name: null,
+    displayName: null,
+    code: null,
+    subjectTeacherId: null,
+    subjectTeacherName: null,
+};
+obj;</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_1jgib37" sourceRef="Activity_1cioprb" targetRef="Activity_04t1m0q" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="dmns_execute">
+      <bpmndi:BPMNEdge id="Flow_0u77qfo_di" bpmnElement="Flow_0u77qfo">
+        <di:waypoint x="198" y="120" />
+        <di:waypoint x="250" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ipukrm_di" bpmnElement="Flow_0ipukrm">
+        <di:waypoint x="350" y="120" />
+        <di:waypoint x="410" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_156snf4_di" bpmnElement="Flow_156snf4">
+        <di:waypoint x="510" y="120" />
+        <di:waypoint x="580" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1j47dwz_di" bpmnElement="Flow_1j47dwz">
+        <di:waypoint x="680" y="120" />
+        <di:waypoint x="740" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1nu3fn0_di" bpmnElement="Flow_1nu3fn0">
+        <di:waypoint x="840" y="110" />
+        <di:waypoint x="890" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00h8rm1_di" bpmnElement="Flow_00h8rm1">
+        <di:waypoint x="940" y="160" />
+        <di:waypoint x="940" y="225" />
+        <di:waypoint x="960" y="225" />
+        <di:waypoint x="960" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1clxs51_di" bpmnElement="Flow_1clxs51">
+        <di:waypoint x="1120" y="120" />
+        <di:waypoint x="1242" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jgib37_di" bpmnElement="Flow_1jgib37">
+        <di:waypoint x="990" y="290" />
+        <di:waypoint x="990" y="225" />
+        <di:waypoint x="1070" y="225" />
+        <di:waypoint x="1070" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="162" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_03dqlmt_di" bpmnElement="Activity_1937aqc">
+        <dc:Bounds x="250" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a3vcdm_di" bpmnElement="Activity_187y3mb">
+        <dc:Bounds x="410" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0rw8j68_di" bpmnElement="dmns_exec">
+        <dc:Bounds x="580" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1wr5etb_di" bpmnElement="Activity_1wr5etb">
+        <dc:Bounds x="740" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ljwnjb_di" bpmnElement="Activity_0ljwnjb">
+        <dc:Bounds x="890" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_04t1m0q_di" bpmnElement="Activity_04t1m0q">
+        <dc:Bounds x="1020" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1cioprb_di" bpmnElement="Activity_1cioprb">
+        <dc:Bounds x="940" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_09zs3jy_di" bpmnElement="Event_09zs3jy">
+        <dc:Bounds x="1242" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
